@@ -34,7 +34,8 @@ export const useAuth = () => {
       setloading(true);
       const res = await GooglesignIn();
       setuser(res.user);
-      console.log("Google Sign-In successful:", res.user);
+
+      return res;
     } catch (error) {
       console.error("Error signing in with Google:", error);
       let message = "Something went wrong.";

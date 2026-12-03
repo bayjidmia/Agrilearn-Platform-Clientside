@@ -1,6 +1,6 @@
 export const registerUser = async (userData) => {
   try {
-    const res = await fetch("http://localhost:5000/api/user", {
+    const res = await fetch("http://localhost:5000/api/saveuser", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

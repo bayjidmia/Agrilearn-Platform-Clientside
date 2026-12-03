@@ -11,26 +11,38 @@ export function Register() {
   const { register, handleSubmit } = useForm();
   const { googleLogin, Register, saveregisteredUser } = useAuth();
 
+  const saveUser = async (formdata) => {
+    try {
+      const savedata = await saveregisteredUser(formdata);
+      console.log("User saved successfully:", savedata);
+    } catch (error) {
+      console.error("Error saving user:", error);
+    }
+  };
+
   const onsubmit = async (data) => {
     const { name, email, password } = data;
     const res = await Register(email, password);
     console.log("Registration successful:", res.user);
 
-    const formdata = {
+    await saveUser({
       name,
       email,
       role,
-    };
+    });
 
-    const savedUser = await saveregisteredUser(formdata);
-    console.log("User saved to database:", savedUser);
-
-    // Here you would typically send the data to your backend API
+    await saveUser();
   };
-  //  Goggle Registeration handler
+
   const handlegoogle = async () => {
     const res = await googleLogin();
     console.log("Google Sign-In successful:", res.user);
+    const { displayName, email } = res.user;
+    await saveUser({
+      name: displayName,
+      email,
+      role: "student",
+    });
   };
 
   return (

@@ -47,18 +47,18 @@ const Navbar = () => {
             <div className="w-10 h-10 rounded-xl bg-[#4CAF50] flex items-center justify-center text-white">
               <GiSprout className="w-6 h-6" />
             </div>
-            <span className="font-bold text-2xl text-white tracking-tight">
+            <span className="font-bold text-2xl text-white tracking-tight sm:text-md">
               Agri<span className="text-primary">Learn</span>
             </span>
           </div>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <p
                 key={link}
                 href="#"
-                className="text-white hover:text-gray-200 font-medium text-lg transition-colors hover:border-white hover:border-b-2 pb-1"
+                className="text-white hover:text-gray-200 font-medium text-md font-bold transition-colors hover:border-white hover:border-b-2 pb-1"
               >
                 {link}
               </p>
@@ -99,7 +99,7 @@ const Navbar = () => {
               </div>
             ) : (
               <Link to="/login">
-                <button className="  bg-primary text-white px-6 py-2.5 rounded-full flex items-center gap-2 text-lg font-medium hover:bg-[#346636] transition-colors">
+                <button className="  bg-primary text-white px-6 py-2.5 rounded-full flex items-center gap-2 text-lg font-medium hover:bg-[#346636] transition-colors sm:p-2">
                   <PiLockKeyOpenBold />
                   Login
                 </button>

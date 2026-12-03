@@ -9,43 +9,35 @@ import {
 } from "react-icons/fa"; // Added FaLeaf
 import { FloatingInput } from "./FloatingInput";
 import { SocialIcon } from "./SocialIcon";
+import { Link } from "react-router";
 
 const AgriContactPage = () => {
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-6 md:p-12 font-sans relative overflow-hidden selection:bg-lime-200">
       {/* 1. BACKGROUND PATTERN (Subtle agricultural data & topography)
        */}
-      <div className="absolute inset-0 z-0 opacity-[0.03]">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="agri_pattern"
-              x="0"
-              y="0"
-              width="100"
-              height="100"
-              patternUnits="userSpaceOnUse"
-            >
-              {/* Stylized topography lines */}
-              <path
-                d="M0,30 C30,10 70,50 100,30"
-                stroke="#166534"
-                fill="none"
-                strokeWidth="0.5"
-              />
-              <path
-                d="M0,60 C40,40 80,80 100,60"
-                stroke="#166534"
-                fill="none"
-                strokeWidth="0.5"
-              />
-              {/* Leaf Icons */}
-              <FaLeaf className="absolute top-10 left-10 text-lime-800 text-[8px]" />
-              <FaLeaf className="absolute top-70 left-50 text-lime-800 text-[10px]" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#agri_pattern)" />
-        </svg>
+
+      <div className="absolute inset-0 z-0 ">
+        <Link
+          to="/"
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 text-blackhover:text-gray-200 transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-10 w-10"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          <span className="text-sm font-medium hidden sm:block">Back</span>
+        </Link>
       </div>
 
       {/* 7. DECORATIVE ELEMENT: Stylized Farm Rows / Terraced Fields
@@ -136,7 +128,7 @@ const AgriContactPage = () => {
             {/* Top Bar: Rich Soil Brown */}
             <div className="h-3 bg-[#5c4033] w-full" />
 
-            <div className="p-10 space-y-7">
+            <div className="p-20 space-y-7">
               {/* 5. CARD TEXT: Agri-focused messaging */}
               <h3 className="text-2xl font-bold text-stone-900 leading-snug tracking-tight">
                 Not ready to plant a seed just yet?
